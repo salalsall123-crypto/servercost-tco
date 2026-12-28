@@ -1,5 +1,7 @@
 # servercost-tco
 
+**Languages:** [English](README.md) | [简体中文](README.zh-CN.md) | [Français](README.fr.md) | [Русский](README.ru.md)
+
 Lightweight CLI and Python helper for calculating **24-month Server Total Cost of Ownership (TCO)**, **renewal price jumps**, and **730-hour GPU monthly normalization**.
 
 Built by **[ServerCostIndex](https://servercostindex.online/en/)** — an independent, zero-affiliate infrastructure intelligence directory ([Methodology](https://servercostindex.online/en/methodology/)).
