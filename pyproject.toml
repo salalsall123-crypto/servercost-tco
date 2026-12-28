@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "servercost-tco"
+version = "0.1.0"
+description = "24-month VPS/Cloud TCO, renewal jump, and 730-hour GPU pricing calculator from ServerCostIndex.online"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "ServerCostIndex", email = "corrections@servercostindex.online" }]
+keywords = ["vps", "cloud", "tco", "gpu", "server", "infrastructure"]
+
+[project.urls]
+Homepage = "https://servercostindex.online/en/"
+"Price Map" = "https://servercostindex.online/en/tools/global-infrastructure-map/"
+Calculator = "https://servercostindex.online/en/calculator/"
+Repository = "https://github.com/salalsall123-crypto/servercostindex-tco-tools"
+
+[project.scripts]
+servercost-tco = "servercost_tco.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
