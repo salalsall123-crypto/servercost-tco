@@ -74,4 +74,5 @@ uvx servercostindex-online standards
 - **8-Group Standards Registry (`SCI-STD-2027.1`):** https://servercostindex.online/en/standards-and-methodology/
 - **Verification Methodology & Corrections:** https://servercostindex.online/en/methodology/#corrections
 - **Zenodo Archive:** https://doi.org/10.5281/zenodo.25799183
+- **Mirrors & Guides:** [GitLab](https://gitlab.com/salaeddi/servercostindex-online) · [Framagit (FR)](https://framagit.org/salaheddine/servercostindex-online) · [Bitbucket](https://bitbucket.org/servercostindex/servercostindex-online) · [Codeberg](https://codeberg.org/servercostindex1/servercostindex-online) · [Launchpad](https://launchpad.net/servercostindex-online) · [Qiita (JP)](https://qiita.com/servercostindex/items/f3b5a25a7f836dad3f90) · [Gitee (ZH)](https://gitee.com/salaeddi/codes/fdpc8mwb9j60snq3khe5i71)
 - **Maintainer & Corrections:** `corrections@servercostindex.online` · **License:** MIT
