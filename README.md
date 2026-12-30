@@ -1,78 +1,42 @@
-# servercostindex-online (`sci`)
+# ServerCostIndex Comparison Standard (`SCI-2027.1`)
 
-**Read-only, zero-dependency Linux/macOS CLI to audit VPS noisy neighbors, Docker UFW firewall leaks, GPU/CUDA readiness, and 24-month server renewal costs.**
+Open JSON schema, deterministic `TCO24` reference formulas, and a 20-point audit checklist (`CMP-01..20`) for unbiased VPS, dedicated server, and cloud GPU comparisons.
 
-Pure Python 3.8+ standard library (`dependencies = []`). Never modifies `ufw`, `iptables`, `sshd_config`, or system files.
+**Canonical Specification:** [2027 Evidence-Backed Server & Cloud Comparison Standard (`SCI-2027.1`)](https://servercostindex.online/en/research/comparison-standard-2027/)  
+**8-Group Standards Registry:** [Institutional Standards & Methodology (`SCI-STD-2027.1`)](https://servercostindex.online/en/standards-and-methodology/)  
+**Live Comparison Tool:** [ServerCostIndex Side-by-Side Comparator](https://servercostindex.online/en/tools/compare-plans/)  
+**Zenodo DOI:** `10.5281/zenodo.25799183`  
+**Video Walkthrough (YouTube):** [CLI Installation & TCO24 Live Test](https://youtu.be/3INfcYu5y3s)  
+**CLI Tool (PyPI):** `pip install servercostindex-online && sci find "4gb vps" --compare`
 
----
+> **Notice:** Compliance with published technical crawler, structured-data, and institutional methodology definitions establishes crawlability and reproducible verification—never certification, accreditation, or endorsement by any search engine, AI platform, standards body, or university. This repository intentionally contains **no proprietary provider catalog dumps** (`SEC-03`).
 
-## Run in 5 Seconds (No System Pollution)
+## What Is Included
+- `schemas/comparison-record.schema.json` — Draft 2020-12 JSON Schema with 6-state Port 25 taxonomy, `"Not disclosed"` missing-field rules, and primary-source URL fields.
+- `schemas/standards-registry.schema.json` & `standards-registry.json` — Draft 2020-12 JSON Schema & 21-entry registry (`SCI-STD-2027.1`) across 8 institutional groups (`P0=10`, `P1=6`, `P2=5`) with explicit `known_deviations` and `forbidden_claims`.
+- `docs/EVIDENCE_MATRIX.md` — Complete 30+ authoritative primary-source URL matrix linking Google, OpenAI, Anthropic, Bing, Schema.org, NIST, ISO/IEC, FinOps, IETF RFC 5321/6409/8314, SPEC, MLCommons, CSA, Uptime Institute, and RIPE NCC.
+- `formulas/tco24.py` & `formulas/tco24.ts` — Deterministic `TCO24 = setup + (promo_months * promo_monthly) + (renewal_months * renewal_monthly) + (24 * mandatory_addons) - guaranteed_credits` reference implementations with unit tests.
+- `audit/20-point-audit-checklist.md`, `audit/validate_registry.py`, & `audit/check_sec03_leaks.py` — Auditable pre-publication checklist (`CMP-01..20`), zero-dependency registry validator, and `SEC-03` anti-leak scan.
+- `CITATION.cff`, `codemeta.json`, `zenodo.json` — Open scholarly and software citation metadata (`doi:10.5281/zenodo.25799183`).
 
-```bash
-# Check CPU steal %, virtualization, 4K sync IOPS median, swap, and dmesg OOM kills
-uvx servercostindex-online vps --repeat 3
+## Primary Documentation References
+- [Google Search Central — Reviews System](https://developers.google.com/search/docs/ranking/reviews-system)
+- [Google Search Central — Write High-Quality Reviews](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews)
+- [Google Search Central — Structured Data Policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+- [OpenAI — Bots & Crawlers (`OAI-SearchBot` vs `GPTBot`)](https://developers.openai.com/api/docs/bots)
+- [Anthropic — Web Crawler Help Center (`Claude-SearchBot`, `Claude-User`, `ClaudeBot`)](https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
+- [Microsoft Bing — Webmaster Guidelines & IndexNow](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a)
+- [Schema.org Dataset Vocabulary](https://schema.org/Dataset)
 
-# Check if Docker bypassed UFW or exposed Postgres/Redis/Ollama on 0.0.0.0
-uvx servercostindex-online firewall
-
-# Compare verified 4 GB VPS offers (Year-1 promo vs Year-2 renewal + 24m TCO + Port 25)
-uvx servercostindex-online find "4gb vps" --compare
-
-# Or inspect the 8-group standards & FinOps methodology offline
-uvx servercostindex-online standards
-```
-
-*(Also installable via `pip install servercostindex-online` or `pipx run servercostindex-online vps`.)*
-
----
-
-## Sample Terminal Output (`sci vps --repeat 3`)
-
-```text
-  servercostindex-online · Day-1 VPS Truth Card  Grade A (96/100)
-  Host: Linux 6.8 · 4 vCPU · x86_64
-  [PASS] CPU Silicon    4 vCPU · AMD EPYC 9354P (Modern Zen 4 / Zen 5)
-  [PASS] CPU Steal      0.1% steal · 0.3% iowait (median N=3 · SPEC N=3 min=0.0% max=0.2%)
-  [PASS] 4K Sync IOPS   14,820 IOPS (SPEC N=3 min=14,110 max=15,240)
-  [PASS] RAM & Swap     3.8 GB RAM · 0 OOM kills since boot
-  Standard: https://servercostindex.online/en/research/comparison-standard-2027/ (SCI-2027.1)
-  Registry: https://servercostindex.online/en/standards-and-methodology/ · Repo: salalsall123-crypto/servercostindex-tco-tools · DOI: 10.5281/zenodo.25799183
-```
-
----
-
-## What Each Command Reads (Network & Privacy Disclosure)
-
-| Command | Network Calls | What It Actually Reads | Method Basis |
-| --- | --- | --- | --- |
-| `sci vps [--repeat N]` | **0 (100% Offline)** | `/proc/cpuinfo`, `/proc/stat`, `systemd-detect-virt`, `256 x 4K` sync test in `/tmp` (deleted), `dmesg` | Multi-run median ([SPEC RG 2019](https://research.spec.org/fileadmin/user_upload/documents/rg_cloud/endorsed_publications/SPEC_RG_2019_Methodological_Principles_for_Reproducible_Performance_Evaluation_in_Cloud_Computing.pdf)) |
-| `sci firewall` | **0 (100% Offline)** | `docker ps`, `ss -tulpn`, `ufw status` for `0.0.0.0` binds on ports `5432`, `6379`, `8000`, `11434` | Local socket/firewall cross-check |
-| `sci gpu` | **0 (100% Offline)** | `nvidia-smi` GPU model, PCIe/NVLink topology, CUDA driver match, VRAM sizing | Local NVIDIA telemetry |
-| `sci standards [--priority]` | **0 (100% Offline)** | Embedded 8-group standards index (`SCI-STD-2027.1`) | NIST, ISO/IEC, FinOps, IETF, SPEC |
-| `sci tco vps` / `sci tco llm` | **0 (100% Offline)** | `TCO24` + partitioned `$/vCPU` (`--cpu-alloc dedicated\|shared`), `$/GB RAM`, `$/TB`, GPU `730h` | [FinOps Unit Economics](https://www.finops.org/framework/) |
-| `sci find "<query>" [--compare]` | **1 HTTPS GET** | Queries `https://servercostindex.online/api/cli-find/` (5 matching plans max, `15 req/day/IP`, 15m `/tmp` cache; DoH fallback via Google/Cloudflare if OS DNS fails) | [SCI-2027.1](https://servercostindex.online/en/research/comparison-standard-2027/) · [IETF RFC 5321](https://www.rfc-editor.org/rfc/rfc5321.html) / [6409](https://www.rfc-editor.org/rfc/rfc6409.html) |
-
----
-
-## Comparison Rules Enforced in `sci find --compare`
-1. **Never fabricate missing specs:** Unpublished values render as `"Not disclosed"` — never `0`, `"Unmetered"`, or `"Blocked"`.
-2. **Promo vs. Renewal math:** `TCO24 = setup + (promo_m * promo) + (renew_m * renew) + (24 * addons) - credits`. Hourly GPU plans normalize at `730h/mo`.
-3. **Port 25 Relay vs. Port 587 Submission:** Separates outbound TCP 25 relay ([RFC 5321](https://www.rfc-editor.org/rfc/rfc5321.html)) into explicit documented states (`Open`, `Toggle`, `Ticket`, `KYC`, `Blocked`, `Not disclosed`) distinct from Port 587 submission ([RFC 6409](https://www.rfc-editor.org/rfc/rfc6409.html)).
-4. **Zero-markup dossiers:** Every returned row links directly to its dated verification dossier on `servercostindex.online`; no affiliate commissions or paid placements.
-
-### Output Flags
-- `--md` / `--markdown`: Anonymized Markdown table (masks public IPv4/IPv6 addresses) with definition links for GitHub/issues.
-- `--json`: Structured JSON output including `"standard"` (`SCI-2027.1`, `SCI-STD-2027.1`, DOI) and `"citations"` (NIST, FinOps, IETF, SPEC, RIPE NCC).
-- `--strict`: Exits with code `2` on any `[FAIL]` check.
-
----
-
-## Open Specification & Verification Links
-- **Video Walkthrough (YouTube):** [Install & Run Live VPS/TCO Checks (`youtu.be/3INfcYu5y3s`)](https://youtu.be/3INfcYu5y3s)
-- **GitHub Specification Repo:** https://github.com/salalsall123-crypto/servercostindex-tco-tools
-- **2027 Comparison Standard (`SCI-2027.1`):** https://servercostindex.online/en/research/comparison-standard-2027/
-- **8-Group Standards Registry (`SCI-STD-2027.1`):** https://servercostindex.online/en/standards-and-methodology/
-- **Verification Methodology & Corrections:** https://servercostindex.online/en/methodology/#corrections
-- **Zenodo Archive:** https://doi.org/10.5281/zenodo.25799183
-- **Mirrors & Guides:** [GitLab](https://gitlab.com/salaeddi/servercostindex-online) · [Framagit (FR)](https://framagit.org/salaheddine/servercostindex-online) · [Bitbucket](https://bitbucket.org/servercostindex/servercostindex-online) · [Codeberg](https://codeberg.org/servercostindex1/servercostindex-online) · [Launchpad](https://launchpad.net/servercostindex-online) · [Qiita (JP)](https://qiita.com/servercostindex/items/f3b5a25a7f836dad3f90) · [Gitee (ZH)](https://gitee.com/salaeddi/codes/fdpc8mwb9j60snq3khe5i71)
-- **Maintainer & Corrections:** `corrections@servercostindex.online` · **License:** MIT
+## Open-Source Mirrors & Multilingual Guides
+- **GitHub (CLI `v0.3.1` Source):** https://github.com/salalsall123-crypto/servercost-tco
+- **Zenodo Record & DOI:** https://zenodo.org/records/25799183 (`doi:10.5281/zenodo.25799183`)
+- **PyPI (`servercostindex-online`):** https://pypi.org/project/servercostindex-online/
+- **GitLab Mirrors:** https://gitlab.com/salaeddi/comparison-standard · https://gitlab.com/salaeddi/servercostindex-online
+- **Framagit Mirrors (FR):** https://framagit.org/salaheddine/comparison-standard · https://framagit.org/salaheddine/servercostindex-online
+- **Bitbucket Mirror:** https://bitbucket.org/servercostindex/servercostindex-online
+- **Codeberg Mirrors:** https://codeberg.org/servercostindex1/comparison-standard · https://codeberg.org/servercostindex1/servercostindex-online
+- **Hugging Face Dataset:** https://huggingface.co/datasets/tradebordermai/servercostindex-comparison-standard-2027
+- **Launchpad Project & Releases:** https://launchpad.net/servercostindex-online
+- **Japanese Technical Guide (Qiita):** https://qiita.com/servercostindex/items/f3b5a25a7f836dad3f90
+- **Simplified Chinese Mirrors:** [Gitee Public Gist](https://gitee.com/salaeddi/codes/fdpc8mwb9j60snq3khe5i71) · [Telegraph 中文指南](https://telegra.ph/ServerCostIndex-SCI-20271-服务器对比标准8大机构规范与-CLI-v030-中文指南-12-30)
