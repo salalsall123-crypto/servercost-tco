@@ -1,26 +1,28 @@
-# servercost-tco (Français)
+# servercostindex-online (`sci` v0.3.0 · Français)
 
-**Languages:** [English](README.md) | [简体中文](README.zh-CN.md) | [Français](README.fr.md) | [Русский](README.ru.md)
+**Langues :** [English](README.md) | [Français](README.fr.md) | [简体中文](README.zh-CN.md)
 
-Utilitaire CLI Python léger et sans dépendance pour calculer le **TCO sur 24 mois d'un VPS / serveur Cloud**, détecter les **hausses au renouvellement** et normaliser le coût **GPU sur 730 heures/mois**.
+**CLI Python 3.8+ sans dépendance externe pour auditer hors-ligne le CPU steal d'un VPS, les failles UFW/Docker, la compatibilité CUDA/VRAM et le TCO réel sur 24 mois (`TCO24`).**
 
-Maintenu par **[ServerCostIndex](https://servercostindex.online/fr/)** ([Méthodologie](https://servercostindex.online/fr/methodologie/)).
+Aligné sur le **Standard de Comparaison Serveur 2027 (`SCI-2027.1`)** et le **Registre des 8 Groupes de Normes Institutionnelles (`SCI-STD-2027.1`)**.
 
-## Installation & Téléchargement
+## Tutoriel Vidéo (YouTube)
+- **Installation CLI et test en direct du TCO24 :** https://youtu.be/3INfcYu5y3s
+
+## Démarrage rapide en 5 secondes (sans polluer le système)
 ```bash
-pip install --upgrade servercost-tco
+uvx servercostindex-online vps --repeat 3
+uvx servercostindex-online firewall
+uvx servercostindex-online find "4gb vps" --compare
+uvx servercostindex-online standards
 ```
-- **PyPI :** https://pypi.org/project/servercost-tco/
-- **Télécharger le ZIP :** https://github.com/salalsall123-crypto/servercost-tco/archive/refs/heads/main.zip
+*(Également disponible via `pip install servercostindex-online`.)*
 
-## Exemples
-```bash
-servercost-tco --promo 12.99 --promo-months 12 --renewal 28.99
-servercost-tco --gpu-hourly 1.99
-```
-
-## Outils gratuits & Études 2026
-- **[Carte mondiale des prix VPS, Cloud & GPU](https://servercostindex.online/fr/outils/carte-infrastructure-mondiale/)**
-- **[Calculateur de TCO 24 mois](https://servercostindex.online/fr/calculateur/)**
-- **[Étude 2026 sur le piège au renouvellement (1 060 offres)](https://servercostindex.online/fr/guides/etude-piege-renouvellement-vps-vs-cloud/)**
-- **[Vérificateur Port 25 SMTP & KYC](https://servercostindex.online/fr/outils/verificateur-port-25-kyc/)**
+## Normes, Registre & Liens Officiels
+- **Standard de Comparaison `SCI-2027.1` :** https://servercostindex.online/en/research/comparison-standard-2027/
+- **Registre des Normes & Méthodologie (`SCI-STD-2027.1` — NIST, ISO/IEC, FinOps, IETF RFC 5321/6409, SPEC, MLCommons, RIPE NCC, CSA) :** https://servercostindex.online/fr/normes-et-methodologie/
+- **Comparateur Temps Réel & Méthodologie :** https://servercostindex.online/fr/tools/compare-plans/ | https://servercostindex.online/fr/methodology/
+- **Dépôt Open Schemas (GitHub) :** https://github.com/salalsall123-crypto/servercostindex-tco-tools
+- **Paquet PyPI (`v0.3.0`) :** https://pypi.org/project/servercostindex-online/
+- **Archive Zenodo DOI :** https://doi.org/10.5281/zenodo.25799183
+- **Miroir Framagit (FR) :** https://framagit.org/salaheddine/servercostindex-online

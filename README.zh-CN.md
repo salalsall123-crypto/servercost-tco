@@ -1,29 +1,29 @@
-# servercost-tco (简体中文)
+# servercostindex-online (`sci` v0.3.0 · 简体中文)
 
-**Languages:** [English](README.md) | [简体中文](README.zh-CN.md) | [Français](README.fr.md) | [Русский](README.ru.md)
+**语言:** [English](README.md) | [简体中文](README.zh-CN.md) | [Français](README.fr.md)
 
-轻量级、零依赖的 Python CLI 与库，用于计算 **VPS / 云服务器 24 个月总持有成本（TCO）**、**续费涨价幅度** 以及 **GPU 730 小时/月标准化价格**。
+**零外部依赖的 Linux/macOS/Windows CLI 工具，用于离线审计 VPS 超售邻近干扰（CPU Steal / 4K IOPS 中位数）、Docker 绕过 UFW 漏洞、GPU/CUDA 显存状态与 24 个月真实持有成本（TCO24）。**
 
-由 **[ServerCostIndex](https://servercostindex.online/zh/)** 维护（零推广返佣、可独立核验的基础设施成本数据库）。
+完全基于 Python 3.8+ 标准库（`dependencies = []`），对齐 **ServerCostIndex 2027 对比标准（`SCI-2027.1`）** 与 **8 大国际权威机构规范注册表（`SCI-STD-2027.1`）**。
 
-## 安装与下载
+## 视频教程（YouTube 实操演示）
+- **CLI 安装与 24 个月 TCO24 实时验证教程**：https://youtu.be/3INfcYu5y3s
+
+## 快速运行（5 秒零污染启动）
 ```bash
-pip install --upgrade servercost-tco
+uvx servercostindex-online vps --repeat 3
+uvx servercostindex-online firewall
+uvx servercostindex-online find "4gb vps" --compare
+uvx servercostindex-online standards
 ```
-- **PyPI:** https://pypi.org/project/servercost-tco/
-- **源码 ZIP 下载:** https://github.com/salalsall123-crypto/servercost-tco/archive/refs/heads/main.zip
+*(也支持 `pip install servercostindex-online` 安装，或 `pipx run servercostindex-online vps`。)*
 
-## 使用示例
-```bash
-# 计算 12 个月促销价 $12.99/月、续费 $28.99/月 的 24 个月 TCO
-servercost-tco --promo 12.99 --promo-months 12 --renewal 28.99
-
-# 将按小时计费的 GPU 换算为每月 730 小时（365 × 24 ÷ 12）
-servercost-tco --gpu-hourly 1.99
-```
-
-## 在线中文工具与 2026 实测报告
-- **[全球服务器、VPS 与 GPU 价格地图](https://servercostindex.online/zh/tools/global-infrastructure-map/)** — 覆盖 47 个数据中心节点的 7,270+ 已核验报价
-- **[2026年VPS续费涨价分化研究报告](https://servercostindex.online/zh/guides/vps-vs-cloud-renewal-trap-study/)** — 1,060 款方案实测（74.7% VPS 续费涨价 vs 2.9% 云服务器）
-- **[GPU 云服务器价格指数（730h/月）](https://servercostindex.online/zh/gpu/)**
-- **[Hugging Face LLM 显存与 GPU 空间](https://huggingface.co/spaces/tradebordermai/llm-vram-and-gpu-tco-index)**
+## 核心标准、在线工具与开源镜像
+- **2027 对比标准规范（SCI-2027.1）**：https://servercostindex.online/en/research/comparison-standard-2027/
+- **8 大国际机构规范注册表（NIST / ISO / FinOps / IETF RFC 5321 & 6409 / SPEC / MLCommons / RIPE NCC / CSA）**：https://servercostindex.online/zh/standards-and-methodology/
+- **实时多维度服务器对比工具**：https://servercostindex.online/zh/tools/compare-plans/
+- **核验方法论与勘误日志**：https://servercostindex.online/zh/methodology/
+- **标准与 JSON Schema 仓库（GitHub）**：https://github.com/salalsall123-crypto/servercostindex-tco-tools
+- **PyPI 发行版（v0.3.0）**：https://pypi.org/project/servercostindex-online/
+- **CERN Zenodo 归档 DOI**：https://doi.org/10.5281/zenodo.25799183
+- **Gitee 中文公开 Gist 镜像**：https://gitee.com/salaeddi/codes/fdpc8mwb9j60snq3khe5i71
